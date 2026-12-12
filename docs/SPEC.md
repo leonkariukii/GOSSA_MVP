@@ -8,7 +8,7 @@
 
 GOSSA v1 lets a garage owner keep a mechanic roster, create and assign repair jobs, and track work through a small operational lifecycle. The application must use persistent storage. A frontend mockup, hard-coded dashboard, or browser-only store is not a completed implementation.
 
-The repository has the React/Vite frontend at the repository root (`src/`, `index.html`) and the Express API, PostgreSQL migrations, authentication, and owner UI implemented against this specification. The server lives in the root-level `server/` directory; do not move the frontend. See the root `AGENTS.md` for the pinned stack and coding-agent instructions.
+The repository has the React/Vite frontend at the repository root (`src/`, `index.html`) and the Express API, PostgreSQL migrations, authentication, and owner UI implemented against this specification. The server lives in the root-level `server/` directory; do not move the frontend. See `docs/AGENTS.md` for the pinned stack and coding-agent instructions.
 
 ## 2. v1 scope
 
@@ -306,7 +306,7 @@ All errors use this JSON envelope; `status` equals the HTTP status:
 ## 8. Frontend requirements
 
 - Keep the frontend in the existing root `src/` directory. Implement sign-in, dashboard, job list/detail/create/edit, mechanic roster/list/detail/edit, assignment, status actions, and useful not-found/error states.
-- Use React JSX and TanStack Query as specified in the root `AGENTS.md`. Keep API calls in a small client/service layer; keep components focused and domain rules testable.
+- Use React JSX and TanStack Query as specified in `docs/AGENTS.md`. Keep API calls in a small client/service layer; keep components focused and domain rules testable.
 - Show loading, empty, success, and failure states. Forms need labels, field errors, duplicate-submit prevention, and preservation of entered data after recoverable server errors.
 - Search/filter/sort/page state should be reflected in the URL where practical. Use server pagination; do not download all jobs or mechanics to filter locally.
 - Do not mark a transition or assignment successful before the server confirms it. On success, update/invalidate relevant job, history, mechanic, and dashboard queries; do not assume a specific cache key name.

@@ -3,7 +3,7 @@
 ## Before making changes
 
 1. Read `docs/SPEC.md` for product behavior, domain rules, API contracts, security requirements, and acceptance criteria relevant to the task.
-2. Inspect the current repository, package scripts, and working-tree changes before editing. The root `src/` React/Vite app exists; the API and database are target work and may not yet exist.
+2. Inspect the current repository, package scripts, and working-tree changes before editing.
 3. Treat `docs/SPEC.md` as authoritative for product behavior. If requirements are genuinely ambiguous or conflict, ask for clarification rather than inventing product behavior.
 
 ## Pinned v1 stack and layout
@@ -28,9 +28,9 @@
 ├── src/                 # Existing React JSX + Vite frontend
 ├── server/              # Own package.json; Node.js + Express API and PostgreSQL integration
 ├── docs/
+│   ├── AGENTS.md
+│   ├── CLAUDE.md
 │   └── SPEC.md
-├── AGENTS.md
-├── CLAUDE.md
 ├── index.html
 └── package.json
 ```
