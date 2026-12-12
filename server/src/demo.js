@@ -44,12 +44,19 @@ export async function resetPublicDemoData(pool) {
          work_requested, assigned_mechanic_id, created_by_user_id
        )
        VALUES
-         ('demo_job_1', 'demo_garage', 'JC-' || EXTRACT(YEAR FROM now())::int || '-001',
+         ('demo_job_1', 'demo_garage', 'JC-' || EXTRACT(YEAR FROM (now() AT TIME ZONE 'UTC'))::int || '-001',
           'in_progress', 'Taylor Sample', 'DEMO-001', 'DEMO001', 'Toyota', 'Corolla', 2019,
           'Inspect the front brakes', 'demo_mechanic_1', 'demo_owner'),
-         ('demo_job_2', 'demo_garage', 'JC-' || EXTRACT(YEAR FROM now())::int || '-002',
+         ('demo_job_2', 'demo_garage', 'JC-' || EXTRACT(YEAR FROM (now() AT TIME ZONE 'UTC'))::int || '-002',
           'open', 'Jordan Example', 'DEMO-002', 'DEMO002', 'Honda', 'Civic', 2021,
           'Investigate an intermittent starting issue', NULL, 'demo_owner')`,
+    );
+    await db.query(
+      `INSERT INTO job_number_counters (garage_id, year, last_value)
+       SELECT 'demo_garage', split_part(job_number, '-', 2)::int, MAX(split_part(job_number, '-', 3)::int)
+       FROM jobs
+       WHERE garage_id = 'demo_garage'
+       GROUP BY split_part(job_number, '-', 2)`,
     );
   });
 }
