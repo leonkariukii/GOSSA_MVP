@@ -2,7 +2,7 @@
 
 GOSSA is an owner-facing workshop operations app for a single garage. It provides a dashboard, a mechanic roster, and repair-job tracking without mechanic logins or money-related features.
 
-The authoritative product scope, domain rules, and API contract are in [docs/SPEC.md](./docs/SPEC.md). Coding-agent rules and the pinned stack are in [AGENTS.md](./AGENTS.md).
+The authoritative product scope, domain rules, and API contract are in [.docs/SPEC.md](./.docs/SPEC.md). Coding-agent rules and the pinned stack are in [.docs/AGENTS.md](./.docs/AGENTS.md).
 
 ## What it does
 
